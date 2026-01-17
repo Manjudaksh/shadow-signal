@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shadow Signal 🕵️‍♂️
 
-## Getting Started
+A realtime multiplayer social deduction game built with Next.js, Node.js (Socket.io), and Tailwind CSS.
 
-First, run the development server:
+## 🚀 Getting Started
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Run Development Server**
+   ```bash
+   npm run dev
+   ```
+   This starts the custom server on `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🎮 Game Modes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Infiltrator Mode
+- **Citizens**: Receive a secret word.
+- **Infiltrator**: Receives NO word.
+- **Goal**: Citizens must find the Infiltrator. Infiltrator must blend in.
 
-## Learn More
+### Spy Mode
+- **Agents**: Receive a secret word (e.g., "Beach").
+- **Spy**: Receives a similar word (e.g., "Island").
+- **Goal**: Agents must find the Spy. Spy must not be detected.
 
-To learn more about Next.js, take a look at the following resources:
+## 🏗 Architecture
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Tech Stack
+- **Frontend**: Next.js (App Router), React, Tailwind CSS.
+- **Backend**: Custom Node.js server (`server.ts`) unifying Next.js rendering and Socket.io.
+- **Realtime**: Socket.io for bi-directional event-based communication.
+- **Styling**: Glassmorphism design system using Tailwind utility classes (`backdrop-blur`, `bg-white/10`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Realtime Logic
+The game state is managed centrally on the server in `src/server/gameManager.ts`.
+- **State Machine**: The `Room` object tracks `phase` (LOBBY -> ROLE_REVEAL -> SPEAKING -> VOTING -> RESULT).
+- **Synchronization**: The server broadcasts `room_update` events whenever state changes.
+- **Timers**:Server-side interval ticks down the timer and auto-advances phases.
 
-## Deploy on Vercel
+### 🤖 AI Usage
+- **Word Generation**: The game uses a structured dataset (`words.json`) of related concepts (e.g., "Coffee" vs "Tea") to simulate AI-curated word pairs. 
+- *Note*: In a production environment, this could be replaced with a call to an LLM (e.g., OpenAI) to generate infinite context-aware word pairs on the fly.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📱 Mobile Friendly
+The UI is fully responsive, optimized for mobile devices with large touch targets and adaptive layouts.
